@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+  <style>
+    body {
+      background-color: rgba(225, 225, 225, 0.2);
+    }
+
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .nav-item a {
+      color: #e3d2c8;
+      text-shadow: 1px 1px 2px #4B3025;
+      font-size: 20px;
+    }
+
+    .navbar-brand img {
+      width: 50px;
+      height: auto;
+    }
+
+    .profile-logo {
+      width: 15px;
+      height: 30px;
+      border-radius: 50%;
+      padding: 0;
+    }
+
+    .profile-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background-color: white;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .profile-menu.show {
+      display: block;
+    }
+
+    .profile-menu ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .profile-menu .dropdown-item {
+      padding: 8px 16px;
+      text-decoration: none;
+      display: block;
+      color: black;
+    }
+
+    .profile-menu .dropdown-item:hover {
+      background-color: #f1f1f1;
+      border-radius: 5px;
+    }
+
+    .filter-dropdown {
+      display: inline-block;
+      margin-left: 10px;
+    }
+
+    .modal-dt{
+      display: inline;
+      float: right;
+    }
+    .modal-body h6{
+      display: inline;
+    }
+    /* Add styles for Pending and Delivered statuses */
+    .pending {
+      background-color: #fff3cd !important;
+    }
+    .navbar-toggler{
+        background-color:#4B3025;
+      }
+    .delivered {
+      background-color: #d4edda !important;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-transparent fixed-top ">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img src="A:\B-Tech\Sem-3\WT\Project\Logo.png" alt="Shoes'World" class="brand-logo">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link text-dark" href="admin.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="product.html">Product</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="order.html">Order</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="customer.html">Customer</a></li>
+          <li class="nav-item">
+            <a href="#" class="nav-link text-dark profile-icon">
+              <i class="fas fa-user"></i>
+            </a>
+            <div class="profile-menu" id="profileMenu">
+              <ul class="list-unstyled">
+                <li><a href="A:\B-Tech\Sem-3\WT\Project\Clint-side\login.html" class="dropdown-item"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Orders Section -->
+  <section id="orders" class="py-5 bg-light">
+    <div class="container mt-5">
+      <h2 class="text-center mb-4">All Orders</h2>
+      <div class="card p-3">
+        <!-- Search bar and dropdown placed in the same row -->
+        <div class="d-flex justify-content-between">
+          <div class="input-group mb-3">
+            <input type="text" class="form-control" placeholder="Search by OrderID or Mobile No." aria-label="Search" aria-describedby="basic-addon2">
+            <span class="input-group-text" id="basic-addon2"><i class="fas fa-search"></i></span>
+          </div>
+          <!-- Dropdown placed on the right side of the search bar -->
+          <div class="dropdown filter-dropdown">
+            <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+              All Orders
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+              <li><a class="dropdown-item" href="#" onclick="filterOrders('All Orders')">All Orders</a></li>
+              <li><a class="dropdown-item" href="#" onclick="filterOrders('Pending')">Pending</a></li>
+              <li><a class="dropdown-item" href="#" onclick="filterOrders('Delivered')">Delivered</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <br>
+        <table class="table table-striped">
+          <thead class="table-dark">
+            <tr>
+              <th scope="col">Order ID</th>
+              <th scope="col">User Full Name</th>
+              <th scope="col">Mobile No.</th>
+              <th scope="col">Amount (₹)</th>
+              <th scope="col">Status</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Order Row 1 (Pending) -->
+            <tr class="order-row pending">
+              <td>#001</td>
+              <td>John Doe</td>
+              <td>1234567899</td>
+              <td>₹23,698</td>
+              <td>
+                <div class="dropdown">
+                  <button class="btn btn-sm btn-secondary" type="button" id="statusMenu1" data-bs-toggle="dropdown" aria-expanded="false">
+                    Pending
+                  </button>
+                  <ul class="dropdown-menu" aria-labelledby="statusMenu1">
+                    <li><a class="dropdown-item" href="#" onclick="changeStatus(this, 'Pending')">Pending</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="changeStatus(this, 'Delivered')">Delivered</a></li>
+                  </ul>
+                </div>
+              </td>
+              <td>
+                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#orderModal1">View More</button>
+                <a href="viewmore.html?order_id=001" class="btn btn-sm btn-primary"><i class="fa-solid fa-download"></i></a>
+              </td>
+            </tr>
+            <!-- Order Row 2 (Delivered) -->
+            <tr class="order-row delivered">
+              <td>#002</td>
+              <td>Jane Smith</td>
+              <td>9876543210</td>
+              <td>₹11,298</td>
+              <td>
+                <div class="dropdown">
+                  <button class="btn btn-sm btn-success" type="button" id="statusMenu2" data-bs-toggle="dropdown" aria-expanded="false">
+                    Delivered
+                  </button>
+                  <ul class="dropdown-menu" aria-labelledby="statusMenu2">
+                    <li><a class="dropdown-item" href="#" onclick="changeStatus(this, 'Pending')">Pending</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="changeStatus(this, 'Delivered')">Delivered</a></li>
+                  </ul>
+                </div>
+              </td>
+              <td>
+                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#orderModal2">View More</button>
+                <a href="viewmore.html?order_id=002" class="btn btn-sm btn-primary"><i class="fa-solid fa-download"></i></a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modals -->
+  <!-- Modal for Order #001 -->
+  <div class="modal fade" id="orderModal1" tabindex="-1" aria-labelledby="orderModal1Label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="orderModal1Label">Order Details - John Doe</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <h6>Products:</h6>
+          <span class="modal-dt">10-09-2025</span>
+          <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <img src="Shoes-4.jpg" alt="Product 1" width="50" height="50" class="rounded">
+              <span>Puma Shoes (Quantity: 1)</span>
+              <span>₹4,999</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <img src="Shoes-3.jpeg" alt="Product 2" width="50" height="50" class="rounded">
+              <span>Nike Ambush Green Shoes(Quantity: 1)</span>
+              <span>₹18,699</span>
+            </li>
+          </ul>
+          <h6 class="mt-4">Delivery Address:</h6>
+          <p>123 Baker Street, Apartment 45, New York, NY 10001</p>
+          <h6 class="mt-4">Payment Method:</h6>
+          <p>QR code</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Order #002 -->
+  <div class="modal fade" id="orderModal2" tabindex="-1" aria-labelledby="orderModal2Label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="orderModal2Label">Order Details - Jane Smith</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <h6>Products:</h6>
+          <span class="modal-dt">15-09-2025</span>
+          <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <img src="Shoes-1.jpg" alt="Product 1" width="50" height="50" class="rounded">
+              <span>Nike Shoes(Quantity: 1)</span>
+              <span>₹7,599</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <img src="Shoes-7.jpg" alt="Product 2" width="50" height="50" class="rounded">
+              <span>New-Balance Black Shoes(Quantity: 1)</span>
+              <span>₹3,699</span>
+            </li>
+          </ul>
+          <h6 class="mt-4">Delivery Address:</h6>
+          <p>456 Coffee Avenue, Suite 12, Los Angeles, CA 90001</p>
+          <h6 class="mt-4">Payment Method:</h6>
+          <p>COD</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Profile dropdown menu toggle
+    document.querySelector('.profile-icon').addEventListener('click', function() {
+      document.getElementById('profileMenu').classList.toggle('show');
+    });
+
+    // Filtering orders based on status
+    function filterOrders(status) {
+      const rows = document.querySelectorAll('.order-row');
+      rows.forEach(row => {
+        if (status === 'All Orders' || row.classList.contains(status.toLowerCase())) {
+          row.style.display = ''; // Show row
+        } else {
+          row.style.display = 'none'; // Hide row
+        }
+      });
+
+      // Update button text
+      document.getElementById('dropdownMenuButton').textContent = status;
+    }
+
+    // Change order status
+    function changeStatus(item, status) {
+      const row = item.closest('tr');
+      const button = row.querySelector('button');
+      button.textContent = status;
+
+      if (status === 'Delivered') {
+        row.classList.remove('pending');
+        row.classList.add('delivered');
+      } else {
+        row.classList.remove('delivered');
+        row.classList.add('pending');
+      }
+    }
+    // Change the status in the dropdown
+    function changeStatus(item, status) {
+      let button = item.closest('.dropdown').querySelector('button');
+      button.textContent = status;
+      
+      if (status === 'Pending') {
+        button.classList.remove('btn-success');
+        button.classList.add('btn-secondary');
+      } else {
+        button.classList.remove('btn-secondary');
+        button.classList.add('btn-success');
+      }
+    }
+    // Default display of all orders
+    filterOrders('All Orders');
+  </script>
+</body>
+</html>

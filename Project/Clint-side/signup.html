@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Signup Form</title>
+	
+	<link href="https://fonts.googleapis.com/css?family=Poppins:600&display=swap" rel="stylesheet">
+	<script src="https://kit.fontawesome.com/a81368914c.js"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+		integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+		crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<style>
+		*{
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+.wave{
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	height: 100%;
+	z-index: -1;
+}
+
+.container{
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap :7rem;
+    padding: 0 2rem;
+}
+
+.img{
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+
+.login-content{
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	text-align: center;
+}
+
+.img img{
+	width: 450px;
+}
+
+form{
+	width: 360px;
+}
+
+.login-content img{
+    height: 100px;
+}
+
+.login-content h1{
+	margin: 15px 0;
+	color: #333;
+	text-transform: uppercase;
+	font-size: 2.9rem;
+}
+
+.login-content h2{
+	margin: 15px 0;
+	color: #333;
+	text-transform: uppercase;
+	font-size: 2.2rem;
+}
+
+.login-content .input-div{
+	position: relative;
+    display: grid;
+    grid-template-columns: 7% 93%;
+    margin-top: 25px;
+    padding: 5px 0;
+    border-bottom: 2px solid #d9d9d9;
+}
+
+.login-content .uname{
+	margin-top: 0;
+}
+
+.i{
+	color: #d9d9d9;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.i i{
+	transition: .3s;
+}
+
+.input-div > div{
+    position: relative;
+	height: 45px;
+}
+
+.input-div > div > h5{
+	position: absolute;
+	left: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: #999;
+	font-size: 18px;
+	transition: .3s;
+}
+
+.input-div:before, .input-div:after{
+	content: '';
+	position: absolute;
+	bottom: -2px;
+	width: 0%;
+	height: 2px;
+	background-color: #6f4e37;
+	transition: .4s;
+}
+
+.input-div:before{
+	right: 50%;
+}
+
+.input-div:after{
+	left: 50%;
+}
+
+.input-div.focus:before, .input-div.focus:after{
+	width: 50%;
+}
+
+.input-div.focus > div > h5{
+	top: -5px;
+	font-size: 15px;
+}
+
+.input-div.focus > .i > i{
+	color: #6f4e37;
+}
+
+.input-div > div > input{
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	border: none;
+	outline: none;
+	background: none;
+	padding: 0.5rem 0.7rem;
+	font-size: 1.2rem;
+	color: #555;
+	font-family: 'poppins', sans-serif;
+}
+
+.input-div.pass{
+	margin-bottom: 4px;
+}
+/* Error message styling */
+.error {
+    color: red;
+    font-size: 0.9rem;
+    margin-top: 0;
+    display: block;
+}
+
+.input-div > div > textarea {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: none;
+    padding: 0.5rem 0.7rem;
+    font-size: 1.2rem;
+    color: #555;
+    font-family: 'Poppins', sans-serif;
+    resize: none; /* Disable resizing */
+}
+
+.input-div textarea:focus {
+    border: none;
+    outline: none;
+}
+
+.toggle-password {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+a{
+	display: block;
+	text-align: right;
+	text-decoration: none;
+	color: #999;
+	font-size: 0.9rem;
+	transition: .3s;
+}
+
+a:hover{
+	color: #6f4e37;
+}
+.regis a {
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: #999;
+	font-size: 0.9rem;
+	transition: .3s;
+	
+}
+
+.regis a:hover{
+	color: #6f4e37;
+}
+.btn {
+	--primary-color: #6f4e37;
+	--secondary-color: #fff;
+	--hover-color: #4b3025;
+	--arrow-width: 10px;
+	--arrow-stroke: 2px;
+	box-sizing: border-box;
+	border: 0;
+	border-radius: 20px;
+	color: var(--secondary-color);
+	padding: 1em 1.8em;
+	background: var(--primary-color);
+	display: flex;
+	transition: 0.3s ;
+	align-items: center;
+	gap: 0.6em;
+	font-weight: bold;
+	width: 100%;
+	height: 50px;
+	font-size: 1.2rem;
+	font-family: 'Poppins', sans-serif;
+	text-transform: uppercase;
+	justify-content: center;
+	margin: 1rem 0;
+  }
+  
+  .btn .arrow-wrapper {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+  }
+  
+  .btn .arrow {
+	margin-top: 1px;
+	width: var(--arrow-width);
+	background: var(--primary-color);
+	height: var(--arrow-stroke);
+	position: relative;
+	transition: 0.2s;
+	align-items: center;
+  }
+  
+  .btn .arrow::before {
+	content: "";
+	box-sizing: border-box;
+	position: absolute;
+	border: solid var(--secondary-color);
+	border-width: 0 var(--arrow-stroke) var(--arrow-stroke) 0;
+	display: inline-block;
+	top: -3px;
+	right: 3px;
+	transition: 0.2s;
+	padding: 3px;
+	transform: rotate(-45deg);
+  }
+  
+  .btn:hover {
+	background-color: var(--hover-color);
+  }
+  
+  .btn:hover .arrow {
+	background: var(--secondary-color);
+  }
+  
+  .btn:hover .arrow:before {
+	right: 0;
+  }
+
+@media screen and (max-width: 1050px){
+	.container{
+		grid-gap: 5rem;
+	}
+}
+
+@media screen and (max-width: 1000px){
+	form{
+		width: 290px;
+	}
+
+	.login-content h1{
+        font-size: 2.4rem;
+        margin: 8px 0;
+	}
+
+	.login-content h2{
+        font-size: 1.8rem;
+        margin: 8px 0;
+	}
+
+	.img img{
+		width: 400px;
+	}
+}
+
+@media screen and (max-width: 900px){
+	.container{
+		grid-template-columns: 1fr;
+	}
+
+	.img{
+		display: none;
+	}
+
+	.wave{
+		display: none;
+	}
+
+	.login-content{
+		justify-content: center;
+	}
+}
+	</style>
+</head>
+
+<body>
+	<img class="wave" src="waves-removebg.png">
+	<div class="container">
+		<div class="img">
+			<img src="A:\B-Tech\Sem-3\WT\Project\Logo.png">
+		</div>
+		<div class="login-content">
+			<form action="index.html" id="signupForm">
+				<h1 class="title">Signup</h1>
+			
+				<!-- <div class="input-div one uname">
+					<div class="i">
+						<i class="fas fa-user"></i>
+					</div>
+					<div class="div">
+						<h5>Username</h5>
+						<input type="text" id="username" class="input" >
+					</div>
+				</div>
+				<span class="error" id="usernameError"></span> -->
+				<div class="input-div one uname">
+					<div class="i">
+						<i class="fas fa-user"></i>
+					</div>
+					<div class="div">
+						<h5>Full Name</h5>
+						<input type="text" id="fullName" class="input">
+					</div>
+				</div>
+				<span class="error" id="fullNameError"></span>
+
+			
+				<div class="input-div one">
+					<div class="i">
+						<i class="fas fa-envelope"></i>
+					</div>
+					<div class="div">
+						<h5>Email</h5>
+						<input type="email" id="email" class="input" >
+					</div>
+				</div>
+				<span class="error" id="emailError"></span>
+			
+				<div class="input-div one">
+					<div class="i">
+						<i class="fas fa-phone"></i>
+					</div>
+					<div class="div">
+						<h5>Phone Number</h5>
+						<input type="text" id="phone" class="input" maxlength="10">
+					</div>
+				</div>
+				<span class="error" id="phoneError"></span>
+			
+				<div class="input-div pass">
+					<div class="i">
+						<i class="fas fa-lock"></i>
+					</div>
+					<div class="div">
+						<h5>Password</h5>
+						<input type="password" id="password" class="input" >
+						<button type="button" id="togglePassword" class="toggle-password">
+							<i class="fas fa-eye" id="toggleIconPassword"></i>
+						</button>
+					</div>
+				</div>
+				<span class="error" id="passwordError"></span>
+			
+				<div class="input-div pass">
+					<div class="i">
+						<i class="fas fa-lock"></i>
+					</div>
+					<div class="div">
+						<h5>Confirm Password</h5>
+						<input type="password" id="confirmPassword" class="input" >
+						<button type="button" id="toggleConfirmPassword" class="toggle-password">
+							<i class="fas fa-eye" id="toggleIconConfirmPassword"></i>
+						</button>
+					</div>
+				</div>
+				<span class="error" id="confirmPasswordError"></span>
+			
+				<div class="input-div one">
+					<div class="i">
+						<i class="fas fa-address-card"></i>
+					</div>
+					<div class="div">
+						<h5>Address</h5>
+						<textarea id="address" class="input" rows="2"></textarea>
+					</div>
+				</div>
+				<span class="error" id="addressError"></span>
+				
+
+				<button class="btn">Sign up
+					<div class="arrow-wrapper">
+						<div class="arrow"></div>
+					</div>
+				</button>
+				<div class="regis">
+					<a href="login.html">Already have an account?</a>
+				</div>
+			</form>
+			
+		</div>
+	</div>
+	<script>
+
+		// Add focus and blur effects to input fields
+const inputs = document.querySelectorAll(".input");
+
+function addcl() {
+    let parent = this.parentNode.parentNode;
+    parent.classList.add("focus");
+}
+
+function remcl() {
+    let parent = this.parentNode.parentNode;
+    if (this.value === "") {
+        parent.classList.remove("focus");
+    }
+}
+
+inputs.forEach(input => {
+    input.addEventListener("focus", addcl);
+    input.addEventListener("blur", remcl);
+});
+
+// Toggle password visibility
+const togglePassword = document.getElementById("togglePassword");
+const passwordInput = document.getElementById("password");
+const toggleIconPassword = document.getElementById("toggleIconPassword");
+
+const toggleConfirmPassword = document.getElementById("toggleConfirmPassword");
+const confirmPasswordInput = document.getElementById("confirmPassword");
+const toggleIconConfirmPassword = document.getElementById("toggleIconConfirmPassword");
+
+togglePassword.addEventListener("click", function () {
+    const type =
+        passwordInput.getAttribute("type") === "password" ? "text" : "password";
+    passwordInput.setAttribute("type", type);
+    toggleIconPassword.classList.toggle("fa-eye-slash");
+});
+
+toggleConfirmPassword.addEventListener("click", function () {
+    const type =
+        confirmPasswordInput.getAttribute("type") === "password"
+            ? "text"
+            : "password";
+    confirmPasswordInput.setAttribute("type", type);
+    toggleIconConfirmPassword.classList.toggle("fa-eye-slash");
+});
+
+// Form validation
+// Form validation
+document.getElementById("signupForm").addEventListener("submit", function (event) {
+    event.preventDefault(); // Prevent form submission to enable validation
+
+    // Select all input fields and error message spans
+    const fullName = document.getElementById("fullName");
+    const email = document.getElementById("email");
+    const phone = document.getElementById("phone");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const address = document.getElementById("address");
+
+    const fullNameError = document.getElementById("fullNameError");
+    const emailError = document.getElementById("emailError");
+    const phoneError = document.getElementById("phoneError");
+    const passwordError = document.getElementById("passwordError");
+    const confirmPasswordError = document.getElementById("confirmPasswordError");
+    const addressError = document.getElementById("addressError");
+
+    // Clear previous error messages
+    fullNameError.textContent = "";
+    emailError.textContent = "";
+    phoneError.textContent = "";
+    passwordError.textContent = "";
+    confirmPasswordError.textContent = "";
+    addressError.textContent = "";
+
+    let valid = true;
+
+    // Full Name validation (at least two words with letters and spaces allowed)
+    const fullNameRegex = /^[A-Za-z]+(?: [A-Za-z]+)+$/;
+    if (!fullName.value.trim()) {
+        fullNameError.textContent = "Full Name is required.";
+        valid = false;
+    } else if (!fullNameRegex.test(fullName.value.trim())) {
+        fullNameError.textContent = "Enter Full Name.";
+        valid = false;
+    }
+
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email.value.trim()) {
+        emailError.textContent = "Email is required.";
+        valid = false;
+    } else if (!emailRegex.test(email.value.trim())) {
+        emailError.textContent = "Please enter a valid email address.";
+        valid = false;
+    }
+
+    // Phone number validation (10 digits)
+    const phoneRegex = /^[0-9]{10}$/;
+    if (!phone.value.trim()) {
+        phoneError.textContent = "Phone number is required.";
+        valid = false;
+    } else if (!phoneRegex.test(phone.value.trim())) {
+        phoneError.textContent = "Please enter a valid 10-digit phone number.";
+        valid = false;
+    }
+
+    // Password validation
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z\d@$!%*?&#]{8,}$/;
+    if (!password.value.trim()) {
+        passwordError.textContent = "Password is required.";
+        valid = false;
+    } else if (!passwordRegex.test(password.value.trim())) {
+        passwordError.textContent =
+            "Password must include at least 8 characters, one uppercase, one lowercase, one number, and one special character.";
+        valid = false;
+    }
+
+    // Confirm Password validation
+    if (confirmPassword.value !== password.value) {
+        confirmPasswordError.textContent = "Passwords do not match.";
+        valid = false;
+    }
+
+    // Address validation (letters are required, numbers are optional)
+    const addressRegex = /^[A-Za-z\s]+([0-9\s]+)?$/;
+    if (!address.value.trim()) {
+        addressError.textContent = "Address is required.";
+        valid = false;
+    } else if (!addressRegex.test(address.value.trim())) {
+        addressError.textContent = "Address must contain only letter and numbers.";
+        valid = false;
+    }
+
+
+
+    // Prevent form submission if validation fails
+    if (!valid) {
+        event.preventDefault();
+    }
+});
+
+	</script>
+</body>
+
+</html>

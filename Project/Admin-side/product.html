@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <style>
+        body {
+            background-color: rgba(225, 225, 225, 0.2);
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-item a {
+            color: #e3d2c8;
+            text-shadow: 1px 1px 2px #4B3025;
+            font-size: 20px;
+        }
+
+        .navbar-brand img {
+            width: 50px;
+            height: auto;
+        }
+
+        .profile-logo {
+            width: 15px;
+            height: 30px;
+            border-radius: 50%;
+            padding: 0;
+        }
+
+        .profile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-menu.show {
+            display: block;
+        }
+
+        .profile-menu ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .profile-menu .dropdown-item {
+            padding: 8px 16px;
+            text-decoration: none;
+            display: block;
+            color: black;
+        }
+
+        .profile-menu .dropdown-item:hover {
+            background-color: #f1f1f1;
+            border-radius: 5px;
+        }
+
+        .navbar-toggler{
+        background-color:#4B3025;
+      }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .product-header h2 {
+            margin: 0;
+            flex-grow: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent fixed-top ">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="A:\B-Tech\Sem-3\WT\Project\Logo.png" alt="Shoes'World" class="brand-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link text-dark" href="admin.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" href="product.html">Product</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" href="order.html">Order</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" href="customer.html">Customer</a></li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-dark profile-icon">
+                            <i class="fas fa-user"></i>
+                        </a>
+                        <div class="profile-menu" id="profileMenu">
+                            <ul class="list-unstyled">
+                                <li><a href="A:\B-Tech\Sem-3\WT\Project\Clint-side\login.html" class="dropdown-item"><i class="fas fa-sign-out-alt"></i>
+                                        Logout</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="orders" class="py-5 bg-light">
+        <div class="container mt-5">
+            <div class="product-header mb-4">
+                <h2>Products</h2>
+                <div>
+                    <a href="addproduct.html" class="btn btn-primary">Add New Product</a>
+                    <a href="unlistedP.html" class="btn btn-secondary">Unlisted Products</a>
+                </div>
+            </div>
+            <div class="card p-3">
+                <table class="table table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">Product ID</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">Price (₹)</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="product-1">
+                            <td>1</td>
+                            <td>Nike Shoes</td>
+                            <td>Red-Black-White Color</td>
+                            <td>7,599</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#editProductModal" onclick="editProduct(1)">Edit</button>
+                                <button class="btn btn-primary btn-sm">Unlist</button>
+                            </td>
+                        </tr>
+                        <tr id="product-2">
+                            <td>2</td>
+                            <td>Nike Ambush Shoes</td>
+                            <td>White with black Logo</td>
+                            <td>14,999</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#editProductModal" onclick="editProduct(2)">Edit</button>
+                                <button class="btn btn-primary btn-sm">Unlist</button>
+                            </td>
+                        </tr>
+                        <tr id="product-3">
+                            <td>3</td>
+                            <td>Nike Ambush Green Shoes</td>
+                            <td>Green with Black Logo</td>
+                            <td>18,699</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#editProductModal" onclick="editProduct(3)">Edit</button>
+                                <button class="btn btn-primary btn-sm">Unlist</button>
+                            </td>
+                        </tr>
+                        <tr id="product-4">
+                            <td>4</td>
+                            <td>Puma Shoes</td>
+                            <td>Orange Color</td>
+                            <td>4,999</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#editProductModal" onclick="editProduct(4)">Edit</button>
+                                <button class="btn btn-primary btn-sm">Unlist</button>
+                            </td>
+                        </tr>
+                        <tr id="product-5">
+                            <td>5</td>
+                            <td>Nike Jorden Shoes</td>
+                            <td>Red and White Color</td>
+                            <td>8,599</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#editProductModal" onclick="editProduct(5)">Edit</button>
+                                <button class="btn btn-primary btn-sm">Unlist</button>
+                            </td>
+                        </tr>
+                        <tr id="product-6">
+                            <td>6</td>
+                            <td>Nike Air-Max Shoes</td>
+                            <td>Red and White Color</td>
+                            <td>12,999</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#editProductModal" onclick="editProduct(6)">Edit</button>
+                                <button class="btn btn-primary btn-sm">Unlist</button>
+                            </td>
+                        </tr>
+                        <tr id="product-7">
+                            <td>7</td>
+                            <td>New-Balance Black Shoes</td>
+                            <td>Black and White Color</td>
+                            <td>3,699</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#editProductModal" onclick="editProduct(7)">Edit</button>
+                                <button class="btn btn-primary btn-sm">Unlist</button>
+                            </td>
+                        </tr>
+                        <tr id="product-8">
+                            <td>8</td>
+                            <td>New-Balance Shoes</td>
+                            <td>Green and White Color</td>
+                            <td>4,999</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#editProductModal" onclick="editProduct(8)">Edit</button>
+                                <button class="btn btn-primary btn-sm">Unlist</button>
+                            </td>
+                        </tr>
+                        <tr id="product-9">
+                            <td>9</td>
+                            <td>Adidas Samba Shoes</td>
+                            <td> White Color</td>
+                            <td>9,999</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#editProductModal" onclick="editProduct(9)">Edit</button>
+                                <button class="btn btn-primary btn-sm">Unlist</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <!-- Edit Product Modal -->
+    <div class="modal fade" id="editProductModal" tabindex="-1" aria-labelledby="editProductModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editProductModalLabel">Edit Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editProductForm">
+                        <div class="mb-3">
+                            <label for="productImage" class="form-label">Product Image</label>
+                            <input type="file" class="form-control" id="productImage" accept="image/*"
+                                onchange="previewImage(event)">
+                            <img id="productImagePreview" class="product-image-preview" src=""
+                                alt="Product Image Preview" style="display:none;">
+                        </div>
+                        <div class="mb-3">
+                            <label for="productName" class="form-label">Product Name</label>
+                            <input type="text" class="form-control" id="productName">
+                        </div>
+                        <div class="mb-3">
+                            <label for="productDescription" class="form-label">Product Description</label>
+                            <textarea class="form-control" id="productDescription" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="productPrice" class="form-label">Price (₹)</label>
+                            <input type="number" class="form-control" id="productPrice">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveProduct()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const products = {
+            1: { name: 'Nike Shoes', description: 'Red-Black-White Color', price: 7599, image: 'Shoes-1.jpg' },
+            2: { name: 'Nike Ambush Shoes', description: 'White with black Logo', price: 14999, image: 'Shoes-2.jpeg' },
+            3: { name: 'Nike Ambush Green Shoes', description: 'Green with Black Logo', price: 18699, image: 'Shoes-3.jpeg' },
+            4: { name: 'Puma Shoes', description: 'Orange Color', price: 4999, image: 'Shoes-4.jpg' },
+            5: { name: 'Nike Jorden Shoes', description: 'Red and White Color', price: 8599, image: 'Shoes-5.jpg' },
+            6: { name: 'Nike Air-Max Shoes', description: 'Red and White Color', price: 12999, image: 'Shoes-6.webp' },
+            7: { name: 'New-Balance Black Shoes', description: 'Black and White Color', price: 3699, image: 'Shoes-7.jpg' },
+            8: { name: 'New-Balance Shoes', description: 'Green and White Color', price: 4999, image: 'Shoes-8.avif' },
+            9: { name: 'Adidas Samba Shoes', description: 'White Color', price: 9999, image: 'Shoes-8.webp' }
+            
+        };
+
+        function editProduct(productId) {
+            const product = products[productId];
+
+            // Populate the modal fields with product data
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productDescription').value = product.description;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productImagePreview').src = product.image;
+            document.getElementById('productImagePreview').style.display = 'block';
+
+            // Store the current product ID for later use
+            document.getElementById('editProductForm').dataset.productId = productId;
+        }
+
+        function saveProduct() {
+            const productId = document.getElementById('editProductForm').dataset.productId;
+            const name = document.getElementById('productName').value;
+            const description = document.getElementById('productDescription').value;
+            const price = document.getElementById('productPrice').value;
+
+            // Update product data
+            const updatedProduct = {
+                name,
+                description,
+                price,
+                image: document.getElementById('productImagePreview').src // Image will be set to the preview
+            };
+
+            products[productId] = updatedProduct;
+
+            // Update the table with the new product info
+            const productRow = document.getElementById(`product-${productId}`);
+            productRow.cells[1].textContent = name;
+            productRow.cells[2].textContent = description;
+            productRow.cells[3].textContent = price;
+
+            // Close the modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('editProductModal'));
+            modal.hide();
+        }
+
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function () {
+                const output = document.getElementById('productImagePreview');
+                output.src = reader.result;
+                output.style.display = 'block';
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const profileIcon = document.querySelector('.profile-icon');
+            const profileMenu = document.getElementById('profileMenu');
+
+            // Toggle the dropdown menu when the profile icon is clicked
+            profileIcon.addEventListener('click', (event) => {
+                event.stopPropagation(); // Prevent click from closing the menu immediately
+                profileMenu.classList.toggle('show');
+            });
+
+            // Close the profile menu if clicked outside of the menu or the profile icon
+            document.addEventListener('click', (event) => {
+                if (!profileIcon.contains(event.target) && !profileMenu.contains(event.target)) {
+                    profileMenu.classList.remove('show');
+                }
+            });
+        });
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

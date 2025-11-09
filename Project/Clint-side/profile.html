@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="css/style_profile.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+    <style>
+        /* Custom Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* Glass Effect for Navbar */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+        }
+
+        .nav-item a {
+            color: #e3d2c8;
+            font-size: 20px;
+        }
+
+        .navbar-brand img {
+            width: 50px;
+            height: auto;
+        }
+
+        .profile-container {
+            max-width: 900px;
+            margin: 10px auto;
+            padding: 80px 20px 20px;
+        }
+
+        .profile-header h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #6F4E37;
+        }
+
+        .profile-info,
+        .order-history {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .profile-info h4 {
+            font-size: 1.75rem;
+            color: #6F4E37;
+            margin-bottom: 15px;
+        }
+
+        .navbar-toggler{
+        background-color:#4B3025;
+        }
+
+        .profile-info ul li {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .d-flex{
+            justify-content: space-between;
+        }
+
+        .d-flex button{
+            background-color: #6F4E37;
+            border: none;
+        }
+
+        .d-flex button:hover{
+            background-color: #6F4E37;
+        }
+        /* New Address Card Styling */
+        .address-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 cards per row */
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .new-address-card {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 100%; /* Allow cards to fill their container width */
+            max-width: 280px; /* Fixed max width for each card */
+            height: auto; /* Allow height to adjust based on content */
+            overflow: hidden; /* Prevent content from overflowing the card */
+            word-wrap: break-word; /* Break long words so they don't overflow */
+            display: flex;
+            flex-direction: column; /* Ensure content is stacked vertically */
+        }
+
+        .modal-body input,
+        .modal-body textarea {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .modal-body textarea {
+            resize: none;
+        }
+
+        /* Responsive Layout for smaller screens */
+        @media (max-width: 768px) {
+            .address-grid {
+                grid-template-columns: repeat(2, 1fr); /* 2 cards per row on smaller screens */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .address-grid {
+                grid-template-columns: 1fr; /* 1 card per row on very small screens */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="A:\B-Tech\Sem-3\WT\Project\Logo.png" alt="Caffeine Heaven Logo" class="brand-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link text-dark" href="home copy.html"><b>Home</b></a></li>
+                    <!-- <li class="nav-item"><a class="nav-link text-dark" href="myorders.html">My Orders</a></li> -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-dark profile-icon">
+                            <i class="fas fa-user"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Page Content -->
+    <div class="profile-container">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="d-flex align-items-center">
+                <h2>Param Lunagariya</h2>
+                <button class="btn btn-primary" onclick="window.location.href='myorders.html'">Orders</button>
+            </div>
+        </div>
+
+        <!-- User Info -->
+        <div class="profile-info">
+            <h4>Personal Information</h4>
+            <ul class="list-unstyled">
+                <li><strong>Username: </strong> Param Lunagariya</li>
+                <li><strong>Email: </strong> paramlunagariya54@gmail.com</li>
+                <li><strong>Phone: </strong> +91 1234567890</li>
+                <li><strong>Address: </strong> 150ft Rajkot, Gujarat</li>
+            </ul>
+
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addAddressModal">
+                Add New Address
+            </button>
+        </div>
+
+        <!-- Address List Section -->
+        <div class="address-grid" id="addressListContainer"></div>
+
+        <!-- Modal to Add New Address -->
+        <div class="modal fade" id="addAddressModal" tabindex="-1" aria-labelledby="addAddressModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addAddressModalLabel">Add New Address</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="text" id="newName" class="form-control" placeholder="Enter name..." />
+                        <input type="text" id="newPhone" class="form-control" placeholder="Enter phone number..." />
+                        <textarea id="newAddress" class="form-control" placeholder="Enter your new address here..." rows="4"></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" id="saveNewAddressBtn">Save Address</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal to Edit Address -->
+        <div class="modal fade" id="editAddressModal" tabindex="-1" aria-labelledby="editAddressModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="editAddressModalLabel">Edit Address</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="text" id="editName" class="form-control" placeholder="Enter name..." />
+                        <input type="text" id="editPhone" class="form-control" placeholder="Enter phone number..." />
+                        <textarea id="editAddress" class="form-control" placeholder="Enter your new address here..." rows="4"></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" id="saveEditAddressBtn">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const saveNewAddressBtn = document.getElementById('saveNewAddressBtn');
+            const saveEditAddressBtn = document.getElementById('saveEditAddressBtn');
+            const newAddressField = document.getElementById('newAddress');
+            const newPhoneField = document.getElementById('newPhone');
+            const newNameField = document.getElementById('newName');
+            const editAddressField = document.getElementById('editAddress');
+            const editPhoneField = document.getElementById('editPhone');
+            const editNameField = document.getElementById('editName');
+            const addressListContainer = document.getElementById('addressListContainer');
+            let addressId = 1;
+            let editingAddressCard = null; // Track which card is being edited
+
+            // Add New Address
+            saveNewAddressBtn.addEventListener('click', () => {
+                const newAddress = newAddressField.value;
+                const newPhone = newPhoneField.value;
+                const newName = newNameField.value;
+
+                if (newAddress && newPhone && newName) {
+                    const newAddressCard = document.createElement('div');
+                    newAddressCard.classList.add('new-address-card');
+                    newAddressCard.setAttribute('data-id', addressId); // Set address ID
+                    newAddressCard.innerHTML = `
+                        <h4>Address ${addressId}</h4>
+                        <p class="name"><strong>Name:</strong> ${newName}</p>
+                        <p class="phone"><strong>Phone:</strong> ${newPhone}</p>
+                        <p class="address"><strong>Address:</strong> ${newAddress}</p>
+                        <div class="d-flex justify-content-between mt-2">
+                            <button class="btn btn-warning btn-sm edit-btn">Edit</button>
+                            <button class="btn btn-danger btn-sm delete-btn">Delete</button>
+                        </div>
+                    `;
+                    addressListContainer.appendChild(newAddressCard);
+
+                    // Add Edit and Delete button functionality
+                    const editBtn = newAddressCard.querySelector('.edit-btn');
+                    const deleteBtn = newAddressCard.querySelector('.delete-btn');
+
+                    editBtn.addEventListener('click', () => {
+                        // Pre-fill the modal with current values for editing
+                        editNameField.value = newName;
+                        editPhoneField.value = newPhone;
+                        editAddressField.value = newAddress;
+
+                        // Set the current address card as the one to be edited
+                        editingAddressCard = newAddressCard;
+
+                        // Show the Edit Address modal
+                        const editModal = new bootstrap.Modal(document.getElementById('editAddressModal'));
+                        editModal.show();
+                    });
+
+                    deleteBtn.addEventListener('click', () => {
+                        if (confirm('Are you sure you want to delete this address?')) {
+                            newAddressCard.remove();
+                        }
+                    });
+
+                    addressId++;
+                    const addAddressModal = bootstrap.Modal.getInstance(document.getElementById('addAddressModal'));
+                    addAddressModal.hide();
+                    newAddressField.value = '';
+                    newPhoneField.value = '';
+                    newNameField.value = '';
+                } else {
+                    alert('Please enter name, phone number, and address.');
+                }
+            });
+
+            // Edit Address
+            saveEditAddressBtn.addEventListener('click', () => {
+                const updatedAddress = editAddressField.value;
+                const updatedPhone = editPhoneField.value;
+                const updatedName = editNameField.value;
+
+                if (updatedAddress && updatedPhone && updatedName && editingAddressCard) {
+                    editingAddressCard.querySelector('.name').textContent = `Name: ${updatedName}`;
+                    editingAddressCard.querySelector('.phone').textContent = `Phone: ${updatedPhone}`;
+                    editingAddressCard.querySelector('.address').textContent = `Address: ${updatedAddress}`;
+
+                    const editModal = bootstrap.Modal.getInstance(document.getElementById('editAddressModal'));
+                    editModal.hide();
+                } else {
+                    alert('Please enter name, phone number, and address.');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

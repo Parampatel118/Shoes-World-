@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+    <style>
+        /* Custom Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* Glass Effect for Navbar */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.2);
+            /* Light transparent background */
+            backdrop-filter: blur(10px);
+            /* Blur effect */
+            -webkit-backdrop-filter: blur(10px);
+            /* Support for Safari */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            /* Optional shadow for better separation */
+            transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+        }
+
+        /* Navbar on Scroll */
+        .navbar.scrolled {
+            background-color: rgba(0, 0, 0, 0.5);
+            /* Darker background when scrolled */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-item a {
+            color: #e3d2c8;
+            /* Latte Cream */
+            text-shadow: 1px 1px 2px #4B3025;
+            /* Subtle shadow */
+            font-size: 20px;
+        }
+
+        .navbar-brand img {
+            width: 50px;
+            /* Adjust the size of your logo */
+            height: auto;
+        }
+
+        .profile-logo {
+            width: 15px;
+            /* Set the desired size of the profile icon */
+            height: 30px;
+            border-radius: 50%;
+            /* Optional: makes the profile icon circular */
+            padding: 0;
+        }
+
+        .profile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-menu.show {
+            display: block;
+        }
+
+        .profile-menu ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .profile-menu .dropdown-item {
+            padding: 8px 16px;
+            text-decoration: none;
+            display: block;
+            color: black;
+            box-shadow: 0px white;
+        }
+
+        .profile-menu .dropdown-item:hover {
+            background-color: #f1f1f1;
+            border-radius: 5px;
+        }
+
+        .profile-container {
+            max-width: 900px;
+            margin: 10px auto;
+            padding: 80px 20px 20px;
+        }
+
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-header h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #6F4E37;
+        }
+
+        .profile-info {
+            margin-top: 82px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .profile-info h4 {
+            font-size: 1.75rem;
+            color: #6F4E37;
+            margin-bottom: 15px;
+        }
+
+        .profile-info ul li {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .profile-header .btn {
+            background-color: #6F4E37;
+            color: #E3DCC8;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 25px;
+        }
+
+        .profile-header .btn:hover {
+            background-color: #817166;
+            border: 0;
+            color: #F7F4F1;
+        }
+
+        .order-item {
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .order-item .order-date {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #6F4E37;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .order-item .order-date .download-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #6F4E37;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .order-item .order-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .order-item .item-list {
+            margin-bottom: 10px;
+        }
+
+        .order-item .item-list .item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .order-item .item-list .item img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            margin-right: 20px;
+        }
+
+        .order-item .item-list .item .item-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .order-item .item-list .item .item-info h5 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #6F4E37;
+        }
+
+        .order-item .item-list .item .item-info p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .order-item .order-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: right;
+            color: #6F4E37;
+        }
+        .order-status {
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-left: 15px;
+        }
+
+        .delivered {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .pending {
+            background-color: #ffc107;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="A:\B-Tech\Sem-3\WT\Project\Logo.png" alt="Caffeine Heaven Logo" class="brand-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link text-dark" href="home copy.html">Home</a></li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-dark profile-icon">
+                            <i class="fas fa-user"></i>
+                        </a>
+                        <div class="profile-menu" id="profileMenu">
+                            <ul class="list-unstyled">
+                                <li><a href="profile.html" class="dropdown-item"><i class="fas fa-cogs"></i> Account Settings</a></li>
+                                <li><a href="login.html" class="dropdown-item"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Order History Section -->
+    <div class="profile-container">
+        <div class="profile-header">
+            <h2>Order History</h2>
+        </div>
+
+        <!-- Order #1 -->
+        <div class="order-item">
+            <div class="order-date">
+                Date: 2025-02-01
+                <span class="order-status delivered" style="display:inline-block">Delivered</span>
+                <span class="order-status pending" style="display:none">Pending</span>
+                <button class="download-btn" onclick="downloadOrder(1)"><i class="fa-solid fa-download"></i> Download</button>
+            </div>
+            <div class="item-list">
+                <!-- Item #1 -->
+                <div class="item">
+                    <img src="Shoes-1.jpg" alt="Shoes" />
+                    <div class="item-info">
+                        <h5>Nike Shoes</h5>
+                        <p>Quantity: 1</p>
+                        <p>Price: ₹7,599</p>
+                    </div>
+                </div>
+
+                
+            </div>
+
+            <!-- Order Total -->
+            <div class="order-total">Total: ₹7,599</div>
+        </div>
+
+        
+        </div>
+
+        <!-- Add more order items as needed -->
+    </div>
+
+    <script>
+        function downloadOrder(orderId) {
+            // Logic to download order details (e.g., generate PDF or CSV)
+            alert("Downloading Order #" + orderId);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const profileIcon = document.querySelector('.profile-icon');
+            const profileMenu = document.getElementById('profileMenu');
+
+            // Toggle the dropdown menu when the profile icon is clicked
+            profileIcon.addEventListener('click', (event) => {
+                event.stopPropagation();
+                profileMenu.classList.toggle('show');
+            });
+
+            // Close the profile menu if clicked outside of the menu or the profile icon
+            document.addEventListener('click', (event) => {
+                if (!profileIcon.contains(event.target) && !profileMenu.contains(event.target)) {
+                    profileMenu.classList.remove('show');
+                }
+            });
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+</body>
+
+</html>

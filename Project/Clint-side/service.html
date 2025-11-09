@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service</title>
+    <!-- Add Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Add FontAwesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+    <style>
+        /* General Body Styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            /* background-color: #F7F4F1; */
+            color: #4B3025;
+            margin: 0;
+        }
+
+        /* Glass Effect for Navbar */
+        .navbar {
+            background: rgba(111, 78, 55, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #E3DCC8;
+            transition: background 0.3s ease-in-out;
+            font-size: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: fixed;
+        }
+
+        /* Navbar on Scroll */
+        .navbar.scrolled {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        /* Navbar Items Styling */
+        .navbar-nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item a {
+            color: #E3DCC8;
+            text-shadow: 1px 1px 2px #4B3025;
+            font-size: 20px;
+            margin-right: 20px;
+            text-decoration: none;
+        }
+
+        .nav-item a:hover {
+            background-color: #E3DCC8;
+            border-radius: 15%;
+            color: #4B3025;
+        }
+        .navbar-toggler{
+        background-color:#4B3025;
+      }
+
+        /* Profile Dropdown */
+        .profile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-menu.show {
+            display: block;
+        }
+
+        .profile-menu ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .profile-menu .dropdown-item {
+            padding: 8px 16px;
+            text-decoration: none;
+            display: block;
+            color: black;
+        }
+
+        .profile-menu .dropdown-item:hover {
+            background-color: #f1f1f1;
+            border-radius: 5px;
+        }
+
+        /* Brand Logo Styling */
+        .brand-logo {
+            width: 50px;
+            height: auto;
+        }
+
+        /* Cart Icon */
+        .nav-item .btn {
+            position: relative;
+        }
+
+        .nav-item .btn:hover {
+            background-color: transparent;
+        }
+
+        .nav-item .btn i {
+            color: #4B3025;
+        }
+
+        .nav-item .btn:hover i {
+            color: #4B3025;
+        }
+
+        /* Mobile Styling */
+        @media (max-width: 991px) {
+            .navbar-nav {
+                text-align: center;
+                margin-top: 20px;
+            }
+
+            .nav-item {
+                margin: 10px 0;
+            }
+
+            .nav-item a {
+                font-size: 18px;
+                margin-right: 10px;
+            }
+
+            .profile-menu {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+        }
+
+        @media (max-width: 768px) {
+            .nav-item a {
+                font-size: 16px;
+                margin-right: 0;
+            }
+
+            .navbar {
+                padding: 0 15px;
+            }
+
+            .profile-menu {
+                left: 50%;
+                transform: translateX(-50%);
+                width: 100%;
+                border-radius: 0;
+            }
+        }
+
+        /* Our Services Section */
+        #services {
+            background-color: #E3DCC8;
+            /* Latte Cream */
+            padding: 50px 0;
+        }
+
+        #services h2 {
+            font-size: 2.5rem;
+            color: #6F4E37;
+            /* Coffee Brown */
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .service-card {
+            background-color: #F7F4F1;
+            /* Soft Beige */
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        #menu .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-card i {
+            color: #6F4E37;
+            /* Coffee Brown */
+            transition: color 0.3s ease;
+        }
+
+        .service-card h4 {
+            font-size: 1.5rem;
+            color: #4B3025;
+            /* Espresso Dark Brown */
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .service-card p {
+            font-size: 1rem;
+            color: #4B3025;
+            /* Espresso Dark Brown */
+            margin-top: 15px;
+        }
+
+        .service-card:hover i {
+            color: #6F4E37;
+            /* Darker Coffee Brown */
+        }
+
+        .scard-container {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .scard-container::before {
+            content: "";
+            z-index: -1;
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(-45deg, #E3DCC8 0%, #4B3025 100%);
+            transform: translate3d(0, 0, 0) scale(0.95);
+            filter: blur(20px);
+        }
+
+        .scard {
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            overflow: hidden;
+            position: relative;
+            /* Ensure content is stacked properly */
+        }
+
+        .scard .simg-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(-45deg, #E3DCC8 0%, #4B3025 100%);
+            transition: transform 0.6s, filter 1s;
+        }
+
+        .scard .simg-content img {
+            max-width: 100%;
+            /* max-height: 100%; */
+            object-fit: cover;
+            transition: all 0.6s ease;
+        }
+
+        .scard .scontent {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            /* gap: 10px; */
+            color: #e8e8e8;
+            padding: 20px 24px;
+            line-height: 1.5;
+            border-radius: 5px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(50px);
+            transition: opacity 0.6s, transform 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        .scard .scontent .sheading {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .scard:hover .scontent {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .scard:hover .simg-content {
+            transform: scale(2.5);
+            filter: blur(7px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #4B3025;
+            /* Espresso Dark Brown */
+            color: #E3DCC8;
+            /* Latte Cream */
+        }
+
+        footer h5 {
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 767px) {
+            .service-card {
+                margin-bottom: 20px;
+            }
+
+        }
+
+        /* Card Styling */
+        .card {
+            background-color: #E3DCC8;
+            /* Latte Cream */
+            color: #4B3025;
+            /* Espresso Dark Brown */
+            height: 100%;
+            box-shadow: 5px 10px 18px #888888;
+        }
+
+        .card-title {
+            color: #6F4E37;
+            /* Coffee Brown */
+        }
+
+        .card-text {
+            color: #4B3025;
+            /* Espresso Dark Brown */
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="home copy.html">
+                <img src="A:\B-Tech\Sem-3\WT\Project\Logo.png" alt="Caffeine Heaven Logo" class="brand-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link text-dark" href="home copy.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" href="service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark" href="Products.html">Product</a></li>
+                    <!-- <li class="nav-item"><a class="nav-link text-dark" href="blog.html">Blog</a></li> -->
+                    <li class="nav-item"><a class="nav-link text-dark" href="#contactus">Contact Us</a></li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="btn position-relative text-dark">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-dark profile-icon">
+                            <i class="fas fa-user"></i>
+                        </a>
+                        <div class="profile-menu" id="profileMenu">
+                            <ul class="list-unstyled">
+                                <li><a href="profile.html" class="dropdown-item"><i class="fas fa-cogs"></i> Account
+                                        Settings</a></li>
+                                <li><a href="login.html" class="dropdown-item"><i class="fas fa-sign-out-alt"></i>
+                                        Logout</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5 bg-light text-center mt-5">
+        <div class="container ">
+            <h2>Our Services</h2>
+            <p class="block">We offer a wide collection of stylish shoes for every occasion, delivered quickly and securely to your doorstep.
+                 With easy returns and dedicated support, we make your shopping experience smooth and hassle-free.</p>
+            <div class="row block">
+                <div class="col-md-4 mb-4">
+                    <div class="scard-container">
+                        <div class="scard">
+                            <div class="simg-content">
+                                <img src="service-1.webp" alt="Image 4">
+                            </div>
+                            <div class="scontent">
+                                <p class="sheading">Wide Collection</p>
+                                <p>
+                                   Explore a variety of shoes from casual sneakers to premium formals designed for every occasion and style.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="scard-container">
+                        <div class="scard">
+                            <div class="simg-content">
+                                <img src="service-2.jpg" alt="Image 4">
+                            </div>
+                            <div class="scontent">
+                                <p class="sheading">Fast & Secure Delivery</p>
+                                <p>
+                                    Get your favorite pair delivered safely to your doorstep with quick and reliable shipping.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="scard-container">
+                        <div class="scard">
+                            <div class="simg-content">
+                                <img src="service-3.png" alt="Image 4">
+                            </div>
+                            <div class="scontent">
+                                <p class="sheading">Easy Returns & Support</p>
+                                <p>
+                                   Shop with confidence! We offer hassle-free returns and 24/7 customer support to ensure a smooth shopping experience.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-5 bg-light mt-5">
+        <div class="container">
+            <h2 class="text-center" style="font-size: 2.5rem; font-weight: bold; color: #6F4E37;">Blogs</h2>
+            <div class="row">
+                <!-- Blog 1 -->
+                <div class="col-md-4 block">
+                    <div class="card">
+                        <div class="card-body" style="margin: 10px;">
+                            <h5 class="card-title">Style Tips</h5><br>
+                            <p class="card-text">
+                                Stay ahead in fashion with our expert style guides. From pairing sneakers with casuals to choosing the right formal shoes, we bring you ideas that elevate your look. Let your footwear make the perfect statement every time.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog 2 -->
+                <div class="col-md-4 block">
+                    <div class="card">
+                        <div class="card-body" style="margin: 10px;">
+                            <h5 class="card-title">Shoe Care</h5><br>
+                            <p class="card-text">
+                                Your shoes deserve the best care, and we’ve got you covered. Learn easy cleaning hacks, storage tips, and maintenance tricks to keep your footwear looking brand new. Extend the life of your favorite pairs with our shoe care advice.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog 3 -->
+                <div class="col-md-4 block">
+                    <div class="card" style="height: 100%;">
+                        <div class="card-body" style="margin: 10px;">
+                            <h5 class="card-title">New Arrivals</h5><br>
+                            <p class="card-text">
+                               Be the first to know about our latest collections and exclusive launches. From seasonal must-haves to limited-edition designs, we showcase what’s fresh and trending. Explore new styles and update your wardrobe with every step.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="py-5 text-white" id="contactus">
+        <div class="container">
+            <div class="row">
+                <!-- Get In Touch Section -->
+                <div class="col-md-4 mb-4">
+                    <h5 style="font-weight: 600;">Get In Touch</h5>
+                    <p><i class="fas fa-map-marker-alt"></i> Rajkot, Gujarat, India</p>
+                    <p><i class="fa-solid fa-phone"></i> +012 345 67890</p>
+                    <p><i class="fas fa-envelope"></i> caffeineheaven@gmail.com</p>
+                </div>
+
+                <!-- Open Hours Section -->
+                <div class="col-md-4 mb-4">
+                    <h5 style="font-weight: 600;">Open Hours</h5>
+                    <p><strong>Monday - Friday:</strong> 8.00 AM - 8.00 PM</p>
+                    <p><strong>Saturday - Sunday:</strong> 2.00 PM - 8.00 PM</p>
+                </div>
+
+                <!-- Newsletter Section -->
+                <div class="col-md-4 mb-4">
+
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Add Bootstrap JS (Necessary for navbar toggle and collapsible behavior) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Profile Dropdown Toggle Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const profileIcon = document.querySelector('.profile-icon');
+            const profileMenu = document.getElementById('profileMenu');
+
+            // Toggle the dropdown menu when the profile icon is clicked
+            profileIcon.addEventListener('click', (event) => {
+                event.stopPropagation(); // Prevent click from closing the menu immediately
+                profileMenu.classList.toggle('show');
+            });
+
+            // Close the profile menu if clicked outside of the menu or the profile icon
+            document.addEventListener('click', (event) => {
+                if (!profileIcon.contains(event.target) && !profileMenu.contains(event.target)) {
+                    profileMenu.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
